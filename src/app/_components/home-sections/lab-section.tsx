@@ -20,7 +20,7 @@ type NodeId = 'checkout' | 'api' | 'router' | 'psp' | 'webhook' | 'redis' | 'led
 const NODES: { id: NodeId; label: string; detail: string; Icon: IconType }[] = [
   { id: 'checkout', label: 'Checkout', detail: 'Customer pays', Icon: FaCartShopping },
   { id: 'api', label: 'Payments API', detail: 'Fastify', Icon: SiFastify },
-  { id: 'router', label: 'PSP router', detail: '8 providers', Icon: FaShuffle },
+  { id: 'router', label: 'PSP router', detail: '9 providers', Icon: FaShuffle },
   { id: 'psp', label: 'Provider', detail: 'Charges the card', Icon: FaBuildingColumns },
   { id: 'webhook', label: 'Webhook', detail: 'Retry + backoff', Icon: FaBolt },
   { id: 'redis', label: 'Dedupe', detail: 'Redis SET NX', Icon: SiRedis },

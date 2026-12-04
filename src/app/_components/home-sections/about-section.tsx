@@ -4,7 +4,6 @@ import { motion } from 'motion/react';
 import Image from 'next/image';
 import { FaArrowDown, FaLocationDot } from 'react-icons/fa6';
 import { PORTFOLIO_DATA } from '@/constants/portfolio';
-import { openResume } from '@/app/_lib/events';
 import { track } from '@/app/_lib/analytics';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -17,11 +16,6 @@ export default function AboutSection({ years }: { years: number }) {
     animate: SHOWN,
     transition: { duration: 0.6, delay, ease: EASE },
   });
-
-  const handleResumeClick = () => {
-    openResume();
-    track('resume_open', { source: 'hero' });
-  };
 
   return (
     <section
@@ -62,7 +56,7 @@ export default function AboutSection({ years }: { years: number }) {
         >
           I build products end to end with{' '}
           <span className="text-white font-medium">TypeScript, React and Node.js</span> — from{' '}
-          <span className="text-white font-medium">payment systems that can&apos;t fail</span> to{' '}
+          <span className="text-white font-medium">payment integrations</span> to{' '}
           <span className="text-white font-medium">real-time apps people use every day.</span>
         </motion.p>
 
@@ -78,18 +72,17 @@ export default function AboutSection({ years }: { years: number }) {
         </motion.p>
 
         <motion.div {...fadeUp(0.45)} className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-10">
-          <button
-            type="button"
-            onClick={handleResumeClick}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-black font-semibold hover:bg-accent transition-[background-color,transform] active:scale-[0.98]"
-          >
-            View resume
-          </button>
           <a
             href="#contact"
-            className="w-full sm:w-auto px-8 py-3.5 rounded-full border border-white/15 text-white font-semibold hover:border-accent/60 hover:text-accent transition-[color,border-color,transform] active:scale-[0.98]"
+            className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-black font-semibold hover:bg-accent transition-[background-color,transform] active:scale-[0.98]"
           >
             Get in touch
+          </a>
+          <a
+            href="#projects"
+            className="w-full sm:w-auto px-8 py-3.5 rounded-full border border-white/15 text-white font-semibold hover:border-accent/60 hover:text-accent transition-[color,border-color,transform] active:scale-[0.98]"
+          >
+            See my work
           </a>
         </motion.div>
 

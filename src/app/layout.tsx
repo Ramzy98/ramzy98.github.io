@@ -7,7 +7,6 @@ import NavBar from '@/app/_components/nav-bar/nav-bar';
 import AuroraBackground from '@/app/_components/aurora-background';
 import BackToTop from '@/app/_components/back-to-top';
 import CommandPalette from '@/app/_components/command-palette';
-import ResumeModal from '@/app/_components/resume-modal';
 import EasterEggs from '@/app/_components/easter-eggs';
 import { PORTFOLIO_DATA, yearsOfExperience } from '@/constants/portfolio';
 
@@ -101,7 +100,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <BackToTop />
         <NavBar />
         <CommandPalette />
-        <ResumeModal />
         <EasterEggs />
         <main id="main" className="grow pt-28 sm:pt-32">
           {children}

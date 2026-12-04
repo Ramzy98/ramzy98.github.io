@@ -62,7 +62,6 @@ export interface PortfolioData {
   offTheClock: string;
   email: string;
   siteUrl: string;
-  resumePath: string;
   /** First month of professional experience, used to compute "N+ years". */
   careerStart: string;
   headline: string;

@@ -2,12 +2,10 @@ import { FaGithub, FaLinkedin, FaMedium, FaXTwitter, FaEnvelope } from 'react-ic
 import {
   SiCypress,
   SiDocker,
-  SiExpress,
   SiFastify,
   SiGit,
   SiGithubactions,
   SiJavascript,
-  SiJest,
   SiNextdotjs,
   SiNodedotjs,
   SiPostgresql,
@@ -28,23 +26,21 @@ import type { PortfolioData } from '@/types/portfolio';
 
 /**
  * Single source of truth for everything the site says about me — the page
- * sections, the resume modal, the command palette and the SEO metadata all
- * read from here.
+ * sections, the command palette and the SEO metadata all read from here.
  */
 export const PORTFOLIO_DATA: PortfolioData = {
   name: 'Ahmad Ramzy',
-  role: 'Full Stack Software Engineer',
+  role: 'Full Stack Engineer',
   location: 'Alexandria, Egypt',
   offTheClock:
     "Outside work I'm at the gym, watching Formula 1 (Max Verstappen fan) or following FC Barcelona, and I'm working towards a diving licence.",
   email: 'ahmadramzy988@gmail.com',
   siteUrl: 'https://ramzy98.github.io',
-  resumePath: '/Ahmad_Ramzy_Software_Engineer_Resume.pdf',
   careerStart: '2021-09-01',
   headline:
-    "I build products end to end with TypeScript, React and Node.js — from payment systems that can't fail to real-time apps people use every day.",
+    'I build products end to end with TypeScript, React and Node.js — from payment integrations to real-time apps people use every day.',
   summary:
-    "Full-stack engineer who owns features from the database to the UI. I laid the technical foundation of a CRM platform and its payments infrastructure, migrated a large HR product's frontend to React, and ship my own real-time products on the side. I care about clean architecture, reliability, and software that's genuinely pleasant to use.",
+    "Full Stack Engineer who owns features from the UI to on-call. At a fintech CRM I integrated its payment providers and built its admin modules and client portal; before that I moved a large HR product's frontend to React, and on the side I run my own real-time multiplayer game.",
   socialLinks: [
     { Icon: FaGithub, link: 'https://github.com/Ramzy98', platform: 'GitHub' },
     { Icon: FaLinkedin, link: 'https://www.linkedin.com/in/ahmadramzyag/', platform: 'LinkedIn' },
@@ -71,21 +67,22 @@ export const PORTFOLIO_DATA: PortfolioData = {
       skills: [
         { name: 'Node.js', icon: SiNodedotjs, color: '#5FA04E' },
         { name: 'Fastify', icon: SiFastify, color: '#FFFFFF' },
-        { name: 'Express', icon: SiExpress, color: '#FFFFFF' },
         { name: 'Prisma', icon: SiPrisma, color: '#5A67D8' },
         { name: 'PostgreSQL', icon: SiPostgresql, color: '#4169E1' },
         { name: 'Redis', icon: SiRedis, color: '#FF4438' },
+        { name: 'BullMQ' },
         { name: 'Ruby on Rails', icon: SiRubyonrails, color: '#D30001' },
         { name: 'Ruby', icon: SiRuby, color: '#CC342D' },
-        { name: 'REST & Swagger', icon: SiSwagger, color: '#85EA2D' },
+        { name: 'REST & OpenAPI', icon: SiSwagger, color: '#85EA2D' },
       ],
     },
     {
       title: 'Testing & Tooling',
       skills: [
         { name: 'Cypress', icon: SiCypress, color: '#69D3A7' },
-        { name: 'Jest', icon: SiJest, color: '#C21325' },
         { name: 'Vitest', icon: SiVitest, color: '#6E9F18' },
+        { name: 'Supertest' },
+        { name: 'OpenTelemetry' },
         { name: 'Vite', icon: SiVite, color: '#9135FF' },
         { name: 'Docker', icon: SiDocker, color: '#2496ED' },
         { name: 'Git', icon: SiGit, color: '#F05032' },
@@ -95,17 +92,18 @@ export const PORTFOLIO_DATA: PortfolioData = {
   ],
   experiences: [
     {
-      title: 'Full Stack Software Engineer',
+      title: 'Full Stack Engineer',
       company: 'Centroid Solutions',
       date: 'Mar 2024 – Present',
       location: 'Remote · Dubai, UAE',
       highlights: [
-        'Architected the technical foundation of a **CRM platform** and took it from MVP to a mature product as the team grew around it',
-        'Led the initial frontend in **React**, **TypeScript** and **Tailwind CSS**, establishing the design system and core component library',
-        'Built backend services with **Node.js**, **Fastify**, **Prisma** and **Redis**, and shared on-call for production reliability',
-        'Designed the payment infrastructure: integrated **8+ payment service providers** behind a resilient webhook system with full transaction integrity',
+        'Joined a **fintech CRM** for brokers and trading firms before release, as one of its first engineers',
+        'Integrated **9 payment providers** (cards, open banking, crypto, local methods); building on a shared provider abstraction cut each integration from **4 weeks to 4 days**',
+        'Built provider webhook handlers in **Node.js**, **Fastify** and **Prisma** with signature verification and contract and integration tests (**Vitest**, **Supertest**)',
+        'Built core admin modules in **React** and **TypeScript** (KYC, transactions, withdrawal approvals, payment gateway setup) and the **Next.js** client portal, owning their UI/UX',
+        'Shared on-call, debugging failed payments and broken flows with **OpenTelemetry**, and mentored and onboarded 2 engineers',
       ],
-      skills: ['React', 'TypeScript', 'Node.js', 'Fastify', 'Prisma', 'Redis', 'PostgreSQL'],
+      skills: ['React', 'Next.js', 'TypeScript', 'Node.js', 'Fastify', 'Prisma', 'PostgreSQL', 'BullMQ'],
     },
     {
       title: 'Web Development Session Lead',
@@ -116,27 +114,27 @@ export const PORTFOLIO_DATA: PortfolioData = {
       skills: [],
     },
     {
-      title: 'Frontend Software Engineer',
+      title: 'Frontend Engineer',
       company: 'Bayzat',
       date: 'Oct 2022 – Jan 2024',
       location: 'Remote · Dubai, UAE',
       highlights: [
-        'Migrated core HR features from **Ember.js** to **React** and **TypeScript**, noticeably improving performance and responsiveness',
-        'Built a shift scheduler calendar optimised to render **4,000+ cells** in a single view without jank',
+        'Migrated **3 core HR and payroll features** from **Ember.js** to **React** and **TypeScript**, adding new functionality during the rewrite',
+        'Co-developed a shift scheduler rendering **4,000+ cells** in one view, using lazy loading, memoisation and caching',
         'Worked with the frontend core team on **design system** components used across product teams',
         'Wrote automated tests with **Cypress** and developed components in **Storybook**',
       ],
       skills: ['React', 'TypeScript', 'Material UI', 'Cypress', 'Storybook'],
     },
     {
-      title: 'Full Stack Software Engineer',
+      title: 'Full Stack Engineer',
       company: 'Knowledge Officer',
       date: 'Sep 2021 – Aug 2022',
       location: 'Remote · London, UK',
       highlights: [
-        "Led the revamp of the company's learning platform in **React** with **TypeScript**, lifting user engagement",
-        'Implemented integration and component tests with **Cypress**',
-        'Shipped backend features and improvements in **Ruby on Rails**',
+        "As the only frontend engineer, rebuilt the learning platform's frontend in **React** and **TypeScript**, with **Cypress** integration and component tests",
+        'Built the frontend of a mentorship booking system and timed online exams',
+        'Shipped backend features in **Ruby on Rails** and **PostgreSQL** on **AWS**',
       ],
       skills: ['React', 'Redux', 'TypeScript', 'Ruby on Rails', 'PostgreSQL', 'AWS'],
     },
@@ -146,13 +144,13 @@ export const PORTFOLIO_DATA: PortfolioData = {
       title: 'Payments & CRM Platform',
       kicker: 'Case study · Centroid Solutions',
       description:
-        'The money side of a production CRM. I designed how it talks to payment providers around the world, and the webhook system behind it that never loses a transaction or processes one twice. Fastify, Prisma and Redis underneath, a React design system on top.',
-      technologies: ['Node.js', 'Fastify', 'Prisma', 'Redis', 'PostgreSQL', 'React', 'TypeScript'],
+        'The money side of a production fintech CRM. I integrated its payment providers (cards, open banking, crypto and local methods) on a shared provider abstraction, and built the webhook handlers that verify every event before it reaches the deposit flow. Fastify, Prisma and PostgreSQL underneath, React and Next.js on top.',
+      technologies: ['Node.js', 'Fastify', 'Prisma', 'PostgreSQL', 'BullMQ', 'React', 'Next.js', 'TypeScript'],
       metrics: [
-        { value: '8+', label: 'Payment providers integrated' },
-        { value: '2,000+', label: 'Webhook transactions, 100% integrity' },
-        { value: '99.9%', label: 'Platform reliability' },
-        { value: '20+', label: 'Team members building on the foundation' },
+        { value: '9', label: 'Payment providers integrated' },
+        { value: '4 wk → 4 d', label: 'Time to add a new provider' },
+        { value: '0', label: 'Duplicate credits' },
+        { value: '2', label: 'Engineers mentored and onboarded' },
       ],
       internalLink: { href: '#lab', label: 'Break it yourself in the Lab' },
     },
@@ -160,7 +158,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       title: 'Globe Party',
       kicker: 'Product · Two Grains · Live',
       description:
-        'My friends and I play daily puzzles like Wordle every day, so I built one for geography, except here you can watch each other get it wrong in real time. Three rounds a day, the same countries for everyone, playable right inside Discord or in the browser. Under the hood, one Cloudflare Worker runs it all: a Durable Object per room keeps everyone in sync over WebSockets, and a cron posts each new day to Discord.',
+        'My friends and I play daily puzzles like Wordle every day, so I built one for geography, except here you can watch each other get it wrong in real time. Three rounds a day, the same countries for everyone, playable right inside Discord or in the browser, and about 150 people play it every day. Under the hood, one Cloudflare Worker runs it all: a Durable Object per room keeps everyone in sync over WebSockets, and a cron posts each new day to Discord.',
       image: '/projects/globe-party.webp',
       technologies: ['React 19', 'TypeScript', 'three.js', 'Cloudflare Workers', 'Durable Objects', 'WebSockets', 'Discord SDK'],
       liveLink: 'https://globeparty.twograins.app/',
@@ -174,6 +172,15 @@ export const PORTFOLIO_DATA: PortfolioData = {
       technologies: ['React 19', 'TypeScript', 'Zustand', 'Vite', 'Tailwind CSS'],
       githubLink: 'https://github.com/Ramzy98/frame-forge',
       liveLink: 'https://frame-forge-rho.vercel.app/',
+    },
+    {
+      title: 'Adhan Desk',
+      kicker: 'Side project · Microsoft Store',
+      description:
+        'I kept googling prayer times just to see how long was left until the next one, so I built a small Windows widget that shows it with a live countdown. It works offline with no account, ads or tracking, supports Arabic and English, and hides itself during full-screen games and videos.',
+      image: '/projects/adhan-desk.png',
+      technologies: ['C#', '.NET', 'WPF', 'Windows'],
+      liveLink: 'https://apps.microsoft.com/detail/9N59PS19T196',
     },
   ],
   education: {

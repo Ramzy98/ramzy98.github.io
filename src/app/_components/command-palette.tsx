@@ -2,10 +2,10 @@
 
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { FaArrowRight, FaCopy, FaFileLines, FaMagnifyingGlass } from 'react-icons/fa6';
+import { FaArrowRight, FaCopy, FaMagnifyingGlass } from 'react-icons/fa6';
 import { PORTFOLIO_DATA } from '@/constants/portfolio';
 import { SECTIONS } from '@/app/_lib/sections';
-import { OPEN_PALETTE_EVENT, openResume } from '@/app/_lib/events';
+import { OPEN_PALETTE_EVENT } from '@/app/_lib/events';
 import { track } from '@/app/_lib/analytics';
 
 interface Command {
@@ -63,13 +63,6 @@ export default function CommandPalette() {
         icon: <FaArrowRight />,
         run: () => document.getElementById(id)?.scrollIntoView(),
       })),
-      {
-        id: 'resume',
-        label: 'View resume',
-        group: 'Actions',
-        icon: <FaFileLines />,
-        run: openResume,
-      },
       {
         id: 'copy-email',
         label: copied ? 'Email copied!' : `Copy email (${PORTFOLIO_DATA.email})`,

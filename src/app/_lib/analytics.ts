@@ -5,8 +5,6 @@ import { sendGAEvent } from '@next/third-parties/google';
  * small: no device fingerprinting, no per-keystroke form tracking.
  */
 type AnalyticsEvent =
-  | 'resume_open'
-  | 'resume_download'
   | 'social_click'
   | 'project_link_click'
   | 'contact_submit'

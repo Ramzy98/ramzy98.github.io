@@ -158,7 +158,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       title: 'Globe Party',
       kicker: 'Product · Two Grains · Live',
       description:
-        'My friends and I play daily puzzles like Wordle every day, so I built one for geography, except here you can watch each other get it wrong in real time. Three rounds a day, the same countries for everyone, playable right inside Discord or in the browser, and about 150 people play it every day. Under the hood, one Cloudflare Worker runs it all: a Durable Object per room keeps everyone in sync over WebSockets, and a cron posts each new day to Discord.',
+        'My friends and I play daily puzzles like Wordle every day, so a friend and I built one for geography, except here you can watch each other get it wrong in real time. Three rounds a day, the same countries for everyone, playable right inside Discord or in the browser, and about 150 people play it every day. Under the hood, one Cloudflare Worker runs it all: a Durable Object per room keeps everyone in sync over WebSockets, and a cron posts each new day to Discord.',
       image: '/projects/globe-party.webp',
       technologies: ['React 19', 'TypeScript', 'three.js', 'Cloudflare Workers', 'Durable Objects', 'WebSockets', 'Discord SDK'],
       liveLink: 'https://globeparty.twograins.app/',

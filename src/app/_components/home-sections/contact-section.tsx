@@ -122,10 +122,10 @@ export default function ContactSection() {
           <form onSubmit={handleSubmit} noValidate className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <Field name="name" label="Name" error={errors.name}>
-                <input {...fieldProps('name')} type="text" autoComplete="name" placeholder="Mariam Haddad" />
+                <input {...fieldProps('name')} type="text" autoComplete="name" placeholder="Your name" />
               </Field>
               <Field name="email" label="Email" error={errors.email}>
-                <input {...fieldProps('email')} type="email" autoComplete="email" placeholder="mariam@northwind.studio" />
+                <input {...fieldProps('email')} type="email" autoComplete="email" placeholder="you@company.com" />
               </Field>
             </div>
 

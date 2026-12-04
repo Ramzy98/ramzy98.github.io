@@ -14,6 +14,8 @@ export interface Experience {
   /** Bullet points. Wrap a phrase in **double asterisks** to highlight it. */
   highlights: string[];
   skills: string[];
+  /** Part-time or side role: shown as a short line under the timeline. */
+  sideRole?: boolean;
 }
 
 export interface Metric {
@@ -32,8 +34,6 @@ export interface Project {
   metrics?: Metric[];
   githubLink?: string;
   liveLink?: string;
-  /** In-page link, e.g. to the interactive lab. */
-  internalLink?: { href: string; label: string };
 }
 
 export interface Skill {

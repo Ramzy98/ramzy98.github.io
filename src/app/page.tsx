@@ -2,7 +2,6 @@ import AboutSection from '@/app/_components/home-sections/about-section';
 import ExperienceSection from '@/app/_components/home-sections/experience-section';
 import SkillsSection from '@/app/_components/home-sections/skills-section';
 import ProjectsSection from '@/app/_components/home-sections/projects-section';
-import LabSection from '@/app/_components/home-sections/lab-section';
 import ContactSection from '@/app/_components/home-sections/contact-section';
 import { yearsOfExperience } from '@/constants/portfolio';
 
@@ -16,7 +15,6 @@ export default function Page() {
       <ExperienceSection />
       <SkillsSection />
       <ProjectsSection />
-      <LabSection />
       <ContactSection />
     </div>
   );

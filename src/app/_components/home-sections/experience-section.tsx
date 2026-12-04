@@ -3,6 +3,9 @@ import type { Experience } from '@/types/portfolio';
 import { Highlight } from '@/app/_lib/highlight';
 import SectionHeader from '../section-header';
 
+const mainRoles = PORTFOLIO_DATA.experiences.filter((exp) => !exp.sideRole);
+const sideRoles = PORTFOLIO_DATA.experiences.filter((exp) => exp.sideRole);
+
 export default function ExperienceSection() {
   return (
     <section id="experience" aria-labelledby="experience-heading" className="w-full py-24 px-6">
@@ -16,10 +19,28 @@ export default function ExperienceSection() {
         />
 
         <ol className="relative ml-1.5 border-l border-white/10 space-y-12">
-          {PORTFOLIO_DATA.experiences.map((exp, i) => (
+          {mainRoles.map((exp, i) => (
             <TimelineItem key={`${exp.company}-${exp.title}`} experience={exp} isLatest={i === 0} />
           ))}
         </ol>
+
+        {sideRoles.length > 0 && (
+          <ul className="mt-12 space-y-2 text-[15px] leading-relaxed text-gray-400">
+            {sideRoles.map((exp) => (
+              <li key={`${exp.company}-${exp.title}`}>
+                <span className="font-mono text-xs uppercase tracking-wider text-gray-500 mr-3">Also</span>
+                <span className="text-gray-200 font-medium">{exp.title}</span>, {exp.company}
+                <span className="text-gray-500"> · {exp.date}</span>
+                {exp.highlights[0] && (
+                  <>
+                    {' — '}
+                    <Highlight text={exp.highlights[0]} className="text-gray-100 font-medium" />
+                  </>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );

@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
 import Image from 'next/image';
-import { FaArrowUpRightFromSquare, FaFlask, FaGithub } from 'react-icons/fa6';
+import { FaArrowUpRightFromSquare, FaGithub } from 'react-icons/fa6';
 import { PORTFOLIO_DATA } from '@/constants/portfolio';
 import type { Project } from '@/types/portfolio';
 import { track } from '@/app/_lib/analytics';
@@ -127,7 +127,7 @@ function ProjectCard({ project, index, fixedHeight = false }: { project: Project
           ))}
         </ul>
 
-        {(project.githubLink || project.liveLink || project.internalLink) && (
+        {(project.githubLink || project.liveLink) && (
           <div className="flex items-center gap-6 border-t border-white/10 pt-6">
             {project.githubLink && (
               <a
@@ -139,16 +139,6 @@ function ProjectCard({ project, index, fixedHeight = false }: { project: Project
               >
                 <FaGithub aria-hidden="true" size={18} />
                 Source
-              </a>
-            )}
-            {project.internalLink && (
-              <a
-                href={project.internalLink.href}
-                className="flex items-center gap-2 text-sm font-semibold text-accent hover:text-white transition-colors"
-              >
-                <FaFlask aria-hidden="true" size={14} />
-                {project.internalLink.label}
-                <span aria-hidden="true">→</span>
               </a>
             )}
             {project.liveLink && (

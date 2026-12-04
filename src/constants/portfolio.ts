@@ -112,6 +112,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       location: 'Part-time · Remote',
       highlights: ['Mentor students aged 12–17 through their first projects in **HTML**, **CSS** and **JavaScript**'],
       skills: [],
+      sideRole: true,
     },
     {
       title: 'Frontend Engineer',
@@ -152,7 +153,6 @@ export const PORTFOLIO_DATA: PortfolioData = {
         { value: '0', label: 'Duplicate credits' },
         { value: '2', label: 'Engineers mentored and onboarded' },
       ],
-      internalLink: { href: '#lab', label: 'Break it yourself in the Lab' },
     },
     {
       title: 'Globe Party',
